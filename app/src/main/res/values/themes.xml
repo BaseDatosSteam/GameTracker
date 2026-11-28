@@ -1,8 +1,10 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<resources>
     <style name="Base.Theme.GameTracker" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:windowBackground">@color/bg_principal</item>
+        <item name="colorPrimary">@color/azul_steam</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+        <item name="colorSecondary">@color/bg_secundario</item>
+        <item name="colorOnSecondary">@color/texto_secundario</item>
     </style>
 
     <style name="Theme.GameTracker" parent="Base.Theme.GameTracker" />

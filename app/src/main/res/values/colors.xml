@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="bg_principal">#1B2735</color>
+    <color name="bg_secundario">#171D25</color>
+    <color name="azul_steam">#66C0F4</color>
+    <color name="texto_secundario">#F4F5F6</color>
+    <color name="blanco">#FFFFFF</color>
 </resources>

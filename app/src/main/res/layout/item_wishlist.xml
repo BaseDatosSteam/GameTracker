@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="92dp"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_card_container"
+    android:elevation="4dp"
+    android:orientation="horizontal">
+
+    <!-- Portada izquierda -->
+    <ImageView
+        android:id="@+id/ivPortadaWishlist"
+        android:layout_width="118dp"
+        android:layout_height="match_parent"
+        android:background="#262B36"
+        android:contentDescription="Portada del juego"
+        android:scaleType="centerCrop" />
+
+    <!-- Datos del juego -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvTituloWishlist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Título del videojuego"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="En tu lista de deseos"
+            android:textColor="#66C0F4"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -5,7 +5,7 @@
     android:background="@drawable/bg_main_gradient"
     android:orientation="vertical">
 
-    <!-- Barra superior (Header) -->
+    <!-- Barra superior -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="64dp"
@@ -31,7 +31,7 @@
         android:paddingTop="32dp"
         android:paddingBottom="32dp">
 
-        <!-- Título principal -->
+        <!-- Titulo principal -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -40,7 +40,7 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
-        <!-- Subtítulo -->
+        <!-- Subtitulo -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -86,7 +86,7 @@
                 android:textColorHint="#8F98A0"
                 android:textSize="15sp" />
 
-            <!-- Botón Iniciar sesión -->
+            <!-- Boton Iniciar sesion -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
@@ -99,7 +99,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Línea divisoria -->
+            <!-- Linea divisoria -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"

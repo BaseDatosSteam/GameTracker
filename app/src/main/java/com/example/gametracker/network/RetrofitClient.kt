@@ -11,6 +11,7 @@ object RetrofitClient {
 
 
     // cliente http con cabecera descriptiva requerida por cheapshark, ayuda de ia no conecta
+    // no conectaba intente solucionarlo pero acabe recurriendo a gemini
     private val clienteHttp = OkHttpClient.Builder()
         .addInterceptor { chain ->
             val peticion = chain.request().newBuilder()

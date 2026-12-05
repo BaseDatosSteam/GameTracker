@@ -1,5 +1,6 @@
 package com.example.gametracker
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -15,10 +16,10 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        //inicializacion
+        // inicializacion
         binding = ActivityLoginBinding.inflate(layoutInflater)
 
-        //asignacion
+        // asignacion
         setContentView(binding.root)
 
         // poner el binding.root
@@ -26,6 +27,12 @@ class LoginActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+        // configuramos el boton de login para abrir temporalmente el catalogo
+        binding.btnLogin.setOnClickListener {
+            val intent = Intent(this, CatalogoActivity::class.java)
+            startActivity(intent)
         }
     }
 }

@@ -1,7 +1,8 @@
 package com.example.gametracker
 
-import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -9,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.gametracker.databinding.ActivityCatalogoBinding
 
 class CatalogoActivity : AppCompatActivity() {
@@ -39,10 +41,47 @@ class CatalogoActivity : AppCompatActivity() {
         binding.rvCatalogo.layoutManager = GridLayoutManager(this, 2)
         binding.rvCatalogo.adapter = adaptador
 
+        // anadimos el listener de scroll para scroll infinito
+        binding.rvCatalogo.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                val totalItemCount = binding.rvCatalogo.layoutManager?.itemCount ?: 0
+
+                // si llegamos al final de la lista solicitamos la siguiente tanda
+                val esFinalLista = dy > 0 && !binding.rvCatalogo.canScrollVertically(1) && totalItemCount > 0
+                if (esFinalLista) {
+                    val texto = binding.etBuscarCatalogo.text.toString().trim()
+                    val filtro = texto.ifEmpty { null }
+                    viewModel.cargarJuegos(reiniciar = false, busqueda = filtro)
+                }
+            }
+        })
+
+        // configuramos la accion de busqueda en el teclado
+        binding.etBuscarCatalogo.setOnEditorActionListener { _, _, _ ->
+            val texto = binding.etBuscarCatalogo.text.toString().trim()
+            val filtro = texto.ifEmpty { null }
+            viewModel.cargarJuegos(reiniciar = true, busqueda = filtro)
+            true
+        }
+
+        // configuramos el observador de cambios de texto para vaciar busqueda
+        binding.etBuscarCatalogo.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                val texto = s?.toString()?.trim().orEmpty()
+                if (texto.isEmpty()) {
+                    viewModel.cargarJuegos(reiniciar = true, busqueda = null)
+                }
+            }
+        })
+
         // observamos los datos del viewModel
         viewModel.juegos.observe(this) { lista ->
             adaptador.actualizarLista(lista)
-            binding.tvContadorCatalogo.text = "${lista.size} juegos"
+            val contadorTexto = "${lista.size} juegos"
+            binding.tvContadorCatalogo.text = contadorTexto
         }
 
         // observamos el estado de carga
@@ -65,7 +104,9 @@ class CatalogoActivity : AppCompatActivity() {
 
         // configuramos el boton de reintentar
         binding.btnReintentarCatalogo.setOnClickListener {
-            viewModel.cargarJuegos()
+            val texto = binding.etBuscarCatalogo.text.toString().trim()
+            val filtro = texto.ifEmpty { null }
+            viewModel.cargarJuegos(reiniciar = true, busqueda = filtro)
         }
 
         // configuramos el boton de volver
@@ -74,6 +115,6 @@ class CatalogoActivity : AppCompatActivity() {
         }
 
         // cargamos los juegos al iniciar la actividad
-        viewModel.cargarJuegos()
+        viewModel.cargarJuegos(reiniciar = true, busqueda = null)
     }
 }

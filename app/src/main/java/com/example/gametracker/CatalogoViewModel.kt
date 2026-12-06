@@ -20,34 +20,66 @@ class CatalogoViewModel : ViewModel() {
     private val _errorRed = MutableLiveData<Boolean>()
     val errorRed: LiveData<Boolean> get() = _errorRed
 
-    private val _mensajeError = MutableLiveData<String>()
-    val mensajeError: LiveData<String> get() = _mensajeError
+    private var paginaActual = 0
+    private var cargandoPagina = false
+    private var busquedaActual: String? = null
 
-    fun cargarJuegos() {
-        viewModelScope.launch {
+    fun cargarJuegos(reiniciar: Boolean = true, busqueda: String? = null) {
+        // si ya esta cargando una pagina salimos para evitar llamadas duplicadas
+        if (cargandoPagina) return
+
+        if (reiniciar) {
+            paginaActual = 0
+            busquedaActual = busqueda
+        }
+
+        cargandoPagina = true
+        if (paginaActual == 0) {
             _cargando.value = true
-            _errorRed.value = false
+        }
+        _errorRed.value = false
+
+        viewModelScope.launch {
             try {
                 // llamada a la api con retrofit
-                val lista = RetrofitClient.api.obtenerOfertas(0)
-                Log.d("CatalogoVM", "ofertas recibidas: ${lista.size}")
-                _juegos.value = lista
+                val lista = RetrofitClient.api.obtenerOfertas(
+                    pageNumber = paginaActual,
+                    pageSize = 20,
+                    title = busquedaActual,
+                )
+                Log.d("CatalogoVM", "ofertas recibidas pagina $paginaActual: ${lista.size}")
+
+                val listaActual = if (reiniciar) {
+                    mutableListOf()
+                } else {
+                    _juegos.value?.toMutableList() ?: mutableListOf()
+                }
+
+                if (reiniciar) {
+                    listaActual.clear()
+                }
+                listaActual.addAll(lista)
+                _juegos.value = listaActual
+
+                if (lista.isNotEmpty()) {
+                    paginaActual++
+                }
             } catch (e: HttpException) {
-                // leemos el cuerpo del error y la url exacta que rechazo el servidor
                 val urlLlamada = e.response()?.raw()?.request?.url
                 val detalleServidor = e.response()?.errorBody()?.string()
                 Log.e("CatalogoVM", "error http ${e.code()} en $urlLlamada -> $detalleServidor", e)
-                _mensajeError.value = "HTTP ${e.code()}: $detalleServidor"
-                _juegos.value = emptyList()
-                _errorRed.value = true
+                if (paginaActual == 0) {
+                    _juegos.value = emptyList()
+                    _errorRed.value = true
+                }
             } catch (e: Exception) {
                 Log.e("CatalogoVM", "error al cargar ofertas", e)
-                _mensajeError.value = "${e.javaClass.simpleName}: ${e.localizedMessage}"
-                // en caso de error de red devolvemos lista vacia y marcamos error
-                _juegos.value = emptyList()
-                _errorRed.value = true
+                if (paginaActual == 0) {
+                    _juegos.value = emptyList()
+                    _errorRed.value = true
+                }
             } finally {
-                // finalizamos el estado de carga
+                cargandoPagina = false
                 _cargando.value = false
             }
         }

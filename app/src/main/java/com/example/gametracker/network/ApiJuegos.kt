@@ -6,7 +6,7 @@ import retrofit2.http.Query
 // interfaz de retrofit para las peticiones de juegos y ofertas
 interface ApiJuegos {
 
-    // petición get al endpoint de la api para traer las ofertas
+    // peticion get al endpoint de la api para traer las ofertas
     // suspend permite  la llamada en segundo plano sin bloquear la app
     @GET("deals")
     suspend fun obtenerOfertas(

@@ -1,5 +1,6 @@
 package com.example.gametracker
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -36,8 +37,20 @@ class CatalogoActivity : AppCompatActivity() {
             insets
         }
 
+        // recuperamos el usuario activo desde el intent
+        val usuarioActivo = intent.getStringExtra("EXTRA_USUARIO").orEmpty()
+
         // configuramos el recycler view y el adaptador
-        adaptador = CatalogoAdapter()
+        adaptador = CatalogoAdapter { juego ->
+            val intent = Intent(this, DetalleActivity::class.java)
+            intent.putExtra("EXTRA_USUARIO", usuarioActivo)
+            intent.putExtra("EXTRA_GAME_ID", juego.gameID)
+            intent.putExtra("EXTRA_TITULO", juego.title)
+            intent.putExtra("EXTRA_IMAGEN", juego.thumb)
+            intent.putExtra("EXTRA_PRECIO_NORMAL", juego.normalPrice)
+            intent.putExtra("EXTRA_PRECIO_OFERTA", juego.salePrice)
+            startActivity(intent)
+        }
         binding.rvCatalogo.layoutManager = GridLayoutManager(this, 2)
         binding.rvCatalogo.adapter = adaptador
 

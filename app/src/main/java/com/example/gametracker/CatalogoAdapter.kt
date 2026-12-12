@@ -8,7 +8,9 @@ import coil.load
 import com.example.gametracker.databinding.ItemCatalogoBinding
 import com.example.gametracker.network.OfertaApi
 
-class CatalogoAdapter : RecyclerView.Adapter<CatalogoAdapter.CatalogoViewHolder>() {
+class CatalogoAdapter(
+    private val alPulsarJuego: (OfertaApi) -> Unit
+) : RecyclerView.Adapter<CatalogoAdapter.CatalogoViewHolder>() {
     private val listaJuegos = mutableListOf<OfertaApi>()
 
     // actualiza la lista de juegos del adaptador
@@ -38,6 +40,11 @@ class CatalogoAdapter : RecyclerView.Adapter<CatalogoAdapter.CatalogoViewHolder>
         holder.binding.tvPrecioOriginal.paintFlags = holder.binding.tvPrecioOriginal.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
         holder.binding.tvPrecioOriginal.text = "${juego.normalPrice} €"
         holder.binding.tvPrecioRebajado.text = "${juego.salePrice} €"
+
+        // abrimos el detalle al pulsar sobre la celda del juego
+        holder.binding.root.setOnClickListener {
+            alPulsarJuego(juego)
+        }
     }
 
     override fun getItemCount(): Int = listaJuegos.size
